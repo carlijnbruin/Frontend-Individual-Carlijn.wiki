@@ -40,7 +40,7 @@ printName()
 **Nog een voorbeeld:**
 
 ``` javascript
-let myName = “Carlijn” //let kan je de waarde later van veranderen
+let myName = “Carlijn” //bij let kan je de waarde later van veranderen
 
 Function printName() {
 	Console.log(myName)
@@ -126,16 +126,25 @@ Rainbow();
 
 Je hebt nu 1 counter aangemaakt. Maar stel dat je nu twee keer `Rainbow()`; onder de outer function zet, dan heb je twee counters aangemaakt! Dit komt dan in de memory te staan. Elke keer dat je de functie rainbow() aanroept, is er een nieuwe function unicorn() declared en defined. Hierdoor kan je ervoor zorgen dat function rainbow() niet aldoor hetzelfde doet en zich hetzelfde gedraagt, maar ook een keer anders, door het bv. andere parameters mee te geven. Elke keer als je dus een andere parameter meegeeft aan rainbow() reageert ie anders. 
 
-Nog een voorbeeld:
+**Nog een voorbeeld:**
 
 ``` javascript
-let countClicked = 0;
+const btn = document.querySelector('button');                   
 
-myButton.addEventListener('click', function handleClick() {
-  countClicked++;
-  myText.innerText = `You clicked ${countClicked} times`;
-});
+btn.addEventListener('click', function(){
+  const smoking = document.getElementById('smoking').value    
+  const firstName = document.getElementById('firstname').value; 
+  const age = document.getElementById('age').value;             
+  const gender = document.getElementById('gender').value;       
+  single1 = new Single(firstName, age, gender, smoking);     
+  showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());
+  console.log(single1.firstName);
+})
 ```
+
+Bij de regel:
+`showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());`
+Wordt wanneer op de button wordt geklikt, door middel van de addEventListener, onder andere deze regel code uitgevoerd. In de parameters van de functie showPicture, geef je 3 andere functies neer, die na gaan wanneer een conditie waar of niet waar is. showPicture heeft dan weer allerlei if else statements, die ervoor zorgen dat de gebruiker de juiste image te zien krijgt, aan de hand van de ingevulde gegevens. Deze regel is geloof ik ook een Higher Order Function. Je hebt dus in ieder geval vanuit deze functie toegang tot de drie functies die in de parameters meegegeven wordt, maar niet andersom. Eerst moet de button ingeklikt worden, wil de showPicture functie afgaan. 
 
 **Closure = a function being closed in another function. Je kan vanuit de functie de outerfunction variabelen gebruiken, niet andersom.**
 
@@ -143,21 +152,43 @@ myButton.addEventListener('click', function handleClick() {
 
 ## Hoe zou ik Closure in mijn job story kunnen toepassen?
 
+Het voorbeeld die ik hierboven uitleg, is een goed voorbeeld van hoe ik closure toepas in mijn eigen feature.
+
 ``` javascript
-const myButton = document.getElementById("loveButton");
-const myText = document.getElementById("clickText");
+const btn = document.querySelector('button');                   
 
-let clicked = 0;
-
-myButton.addEventListener("click", function handleClick() {
-  clicked++;
-  myText.innerText = `Je hebt ${clicked} keer op mij geklikt!`;
-});
+btn.addEventListener('click', function(){
+  const smoking = document.getElementById('smoking').value    
+  const firstName = document.getElementById('firstname').value; 
+  const age = document.getElementById('age').value;             
+  const gender = document.getElementById('gender').value;       
+  single1 = new Single(firstName, age, gender, smoking);     
+  showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());
+  console.log(single1.firstName);
+})
 ```
 
-Hier heb ik ook een aantal global variabele gebruikt, de myButton, myText en clicked variabele. Vanuit elke functie kan ik hier dan bij. Stel dat ik vaker de clicked variabele nodig zou hebben, dan kom ik hier zo bij, omdat hij global is. Vanuit de functie handleClick() kom ik bij de clicked variabele en myButton en myText variabele (global scoping), waardoor ik ze in de functie kan gebruiken.
+Maar dat is niet het enige, dit is ook nog een goed voorbeeld waarbij ik closure toepas in mijn eigen project:
 
-<img width="288" alt="Schermafbeelding 2020-04-12 om 17 24 45" src="https://user-images.githubusercontent.com/59669604/79072679-97d51a00-7ce2-11ea-96b8-9b66c56e99dc.png">
+``` javascript
+const resetButton = document.getElementById("resetButton");
+
+if (resetButton){
+	const myFormIndex = document.getElementById("signUpForm");
+	const myFormText = document.getElementById("addTextForm");																			// indien resetButton op die specifieke html page staat, voer dan de functie uit.
+	if (myFormIndex){
+		resetButton.addEventListener("click", function(){
+			myFormIndex.reset();
+		})
+	} else if (myFormText) {
+		resetButton.addEventListener("click", function(){
+			myFormText.reset();
+		})
+	}
+}
+```
+
+Hierbij heb ik vanuit beide anonieme functies, toegang tot de variabele die buiten de functie staat. Ik heb dus toegang tot de outer function, dus tot de myFormText en myFormIndex variabelen, maar niet andersom. 
 
 **Meer voorbeelden staan hierboven ook in deze wiki.**
 
