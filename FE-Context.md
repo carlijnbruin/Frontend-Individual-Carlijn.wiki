@@ -5,7 +5,7 @@
 Context gaat over de ‘this’ method. This staat voor het object dat de huidige functie uitvoert. Als een functie, onderdeel is van een object, heet het een method. Als het method een onderdeel is van een object, refereert het naar het object zelf. 
 Als een functie niet in een object staat, dan refereert het naar een global object, wat een window object is in browsers, en global in Node.
 
-Voorbeeld:
+**Voorbeeld:**
 
 ``` javascript
 Const video = {
@@ -88,6 +88,83 @@ Context is dus gerelateerd aan objecten en het refereert naar een object waar ee
 Een voorbeeld die ik zelf heb gemaakt is, doe toepasbaar kan zijn op mijn jobstory:
 
 <img width="1280" alt="Schermafbeelding 2020-04-12 om 14 03 19" src="https://user-images.githubusercontent.com/59669604/79068385-cba24680-7cc6-11ea-8d9d-4375b7e71918.png">
+
+Een ander goed voorbeeld die ik toe heb gepast in mijn job story, is in mijn extra file/repo te zien. Linkje staat in de readme van deze repository:
+
+```javascript
+class Single{                                                
+  constructor(firstname, age, gender, smoking){              
+    this.firstName = firstname;                              
+    this.age = age;                                           
+    this.gender = gender;
+    this.smoking = smoking;
+  }
+
+  olderThan30(){                                            
+    if (this.age > 30){                                     
+      return true;                                          
+    }
+      return false;
+  }
+
+  isMan(){
+    if (this.gender == 'man'){
+      return true;
+    }
+      return false;
+  }
+
+  isSmoking(){
+    if (this.smoking == 'wel'){
+      return true;
+    }
+      return false;
+  }
+}
+
+
+function showPicture(olderThan30, isMan, isSmoking){
+  const img = document.querySelector("img");                   
+  if (olderThan30 && isMan && isSmoking == false){              
+    img.src = 'images/old-woman.jpg';
+    //laat deze foto zien van oude vrouw
+  } else if (olderThan30 == false && isMan && isSmoking == false){
+    img.src = 'images/young-woman.jpg';
+    //laat foto zien van jonge vrouw
+  } else if (olderThan30 && isMan == false && isSmoking == false){
+    img.src = 'images/old-man.jpg';
+    //laat foto zien van van oude man
+  } else if (olderThan30 == false && isMan && isSmoking){
+    img.src = 'images/young-woman-smoking.jpg';
+  } else if (olderThan30 && isMan == false && isSmoking){
+    img.src = 'images/old-man-smoking.jpg';
+  } else if (olderThan30 && isMan && isSmoking){
+    img.src = 'images/old-woman-smoking.jpg';
+  } else if (olderThan30 == false && isMan == false && isSmoking){
+    img.src = 'images/young-man-smoking.jpg';
+  } else {
+    img.src = 'images/young-man.jpg';
+    //laat foto zien van jonge man
+  }
+}
+
+
+const btn = document.querySelector('button');                   
+
+btn.addEventListener('click', function(){
+  const smoking = document.getElementById('smoking').value      
+  const firstName = document.getElementById('firstname').value; 
+  const age = document.getElementById('age').value;             
+  const gender = document.getElementById('gender').value;      
+  single1 = new Single(firstName, age, gender, smoking);       
+  showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking()); 
+  console.log(single1.firstName);
+})
+```
+
+In bovenstaand voorbeeld heb ik een Class met een constructor gebouwd, en daarin gebruik ik de this method. De this method verwijst naar het object die je aanmaakt bij de constructor. Daarna zet ik functies in die Class, om later naar te refereren, hierin staan bepaalde voorwaarden over de this methods. Als je dan (beneden in de code) op de button klikt, dan gaat er een anonieme functie af, waarin een nieuw object van de constructor van de class Single wordt gemaakt, met daarin de parameters die in ik boven in dit script heb aangemaakt. De ingevulde gegevens worden opgeslagen in de single1 (door de .value die achter de getElementById staat) en de functie showPicture wordt afgevuurd. In de parameters van showPicture worden de waardes geplaatst die in de drie functies daarboven zijn beschreven, dus dat zou dan true of false zijn. Hierdoor kan je conditions creëren, waardoor je de juiste informatie, op basis van de ingevulde gegevens van de gebruiker, kan laten zien. Dit wordt geplaats in de img variabele waar je een pad naar de image aan meegeeft.
+
+Dit is een manier, waarom context gebruikt wordt.
 
 _Bronnen:_
 
