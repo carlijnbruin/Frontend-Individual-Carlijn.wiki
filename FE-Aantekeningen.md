@@ -1,6 +1,6 @@
 ![david-travis-5bYxXawHOQg-unsplash](https://user-images.githubusercontent.com/59669604/77155852-7778bd80-6a9e-11ea-9e66-b0526de197e6.jpg)
 
-k heb al het lees huiswerk van Frontend uitgeprint en gelezen!! Ik heb het uitgeprint en heb de belangrijke dingen daarvan onderstreept, waardoor ik het later terug kan kijken. Dit werkt voor mij beter om te leren dan dat ik nog weer apart aantekeningen hierover ga schrijven.
+**Ik heb al het lees huiswerk van Frontend uitgeprint en gelezen!! Ik heb het uitgeprint en heb de belangrijke dingen daarvan onderstreept, waardoor ik het later terug kan kijken. Dit werkt voor mij beter om te leren dan dat ik nog weer apart aantekeningen hierover ga schrijven.**
 
 # Week 1
 
@@ -141,8 +141,6 @@ Gebruiker kan zich door de toegangelijke lay out registreren, een profiel aanmak
 Validatie doen met backend en met frontend dat je de UX er beter van maak, zoals email al in gebruik, etc etc. Helpt om data uit databases te halen. GEDRAG
 
 # Week 3
-
-## Ik heb al het lees huiswerk van Frontend uitgeprint en gelezen!! Ik heb het uitgeprint en heb de belangrijke dingen daarvan onderstreept, waardoor ik het later terug kan kijken. Dit werkt voor mij beter om te leren dan dat ik nog weer apart aantekeningen hierover ga schrijven.
 
 Elke button heeft een event, als je erop klikt, vuurt hij een event af. **Geen onclick gebruiken, maar click.**
 
