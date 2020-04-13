@@ -93,24 +93,24 @@ myButton.addEventListener("click", function handleClick() {
 let clicked = 0;
 // Uncaught SyntaxError: Identifier 'clicked' has already been declared
 ```
-
-In dit voorbeeld hierboven maak ik eerst een variabele aan: `let clicked;`, dus de variabele wordt hier gedeclareerd. Vervolgens leest JavaScript de functie en daarna wordt er pas een waarde meegegeven aan `let clicked;`. Hierdoor kon JavaScript de waarde niet lezen toen hij de functie uit wilde voeren en kon hij de waarde dus niet invullen in de functie, waardoor het een error gaf.
+In dit voorbeeld maak ik eerst een global variabele aan, myButton. Dit is de button, waarop ik daaronder een addEventListener plaats. Daarna plaats ik de click variabele binnen de functie, want daarbuiten heb ik deze niet nodig. Deze wordt enkel binnen de functie gebruikt.
 
 Hierdoor zou de code wel werken:
 
 ``` javascript
-const myButton = document.getElementById("loveButton");
-const myText = document.getElementById("clickText");
+const myButton = document.getElementById("loveButton");	// global variable
 
-let clicked = 0;
-
-myButton.addEventListener("click", function handleClick() {
-  clicked++;
-  myText.innerText = `Je hebt ${clicked} keer op mij geklikt!`;
-});
+if(myButton){ 																					// alleen uitvoeren als myButton aanwezig is
+	const myText = document.getElementById("clickText");
+	let clicked = 0;
+	myButton.addEventListener('click', function handleClick() {
+		clicked++;
+		myText.innerText = `Je hebt ${clicked} keer op mij geklikt!`;
+	})
+}
 ```
 
-Deze code werkt, omdat hier de variabele gedeclareerd en gedefinieerd wordt voordat de functie aangeroepen wordt. Daardoor kan de functie de variabele vinden.
+Deze code werkt, omdat hier de variabele gedeclareerd en gedefinieerd wordt binnen de functie, waar hij nodig is. Daardoor kan de functie de variabele vinden.
 
 _Bronnen_
 * Afbeelding: https://poetsandquants.com/2018/01/24/average-gmat-scores-at-the-pq-top-50/
