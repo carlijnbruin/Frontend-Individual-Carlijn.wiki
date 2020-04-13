@@ -93,7 +93,7 @@ myButton.addEventListener("click", function handleClick() {
 let clicked = 0;
 // Uncaught SyntaxError: Identifier 'clicked' has already been declared
 ```
-In dit voorbeeld maak ik eerst een global variabele aan, myButton. Dit is de button, waarop ik daaronder een addEventListener plaats. Daarna plaats ik de click variabele binnen de functie, want daarbuiten heb ik deze niet nodig. Deze wordt enkel binnen de functie gebruikt.
+In dit voorbeeld maak ik eerst een global variabele aan, myButton. Dit is de button, waarop ik daaronder een addEventListener plaats. Onder de functie geef ik pas een waarde mee aan de clicked variabele. Hierdoor kon de functie die daarboven staat, deze variabele nog niet vinden (JavaScript leest van boven naar beneden, en wanneer een code gedeclareerd wordt, dus wanneer er een waarde in wordt gezet, dan vliegt hij figuurlijk naar boven). Hij was namelijk boven de functie wel gedefinieerd, maar niet gedeclareerd. Hierdoor ontstaat een error.
 
 Hierdoor zou de code wel werken:
 
