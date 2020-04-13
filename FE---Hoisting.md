@@ -16,7 +16,7 @@ Var c = “third”;
 
 Dus hij pakt var a, b en c uit de code en voordat hij iets laat zien in de browser, stopt hij ze bovenin de website, on top of the file. Je kan de code dan altijd overal vanuit de code pakken.
 
-_Als je bv dit doet: _
+_Als je bv dit doet:_
 
 ``` javascript
 Var a = “first”;
