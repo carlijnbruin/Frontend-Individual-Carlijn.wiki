@@ -109,9 +109,87 @@ inputDate.addEventListener("change", function(){
 
 Doormiddel van 'inputDate.value', haal je de waarde die ingevuld is bij het input type date, eruit. Door middel van een rekensom die daaronder in de functie plaatsvindt, kan je de leeftijd uitrekenen van diegene en door middel van een innerHTML kan je dit weergeven aan de gebruiker. Deze functie wordt enkel uitgevoerd, wanneer de id bday is gevonden in een html bestand.
 
-## Find the match
+## Find the match //in extra file
 
 ``` javascript
+```javascript
+class Single{                                                
+  constructor(firstname, age, gender, smoking){              
+    this.firstName = firstname;                              
+    this.age = age;                                           
+    this.gender = gender;
+    this.smoking = smoking;
+  }
+
+  olderThan30(){                                            
+    if (this.age > 30){                                     
+      return true;                                          
+    }
+      return false;
+  }
+
+  isMan(){
+    if (this.gender == 'man'){
+      return true;
+    }
+      return false;
+  }
+
+  isSmoking(){
+    if (this.smoking == 'wel'){
+      return true;
+    }
+      return false;
+  }
+}
+
+
+function showPicture(olderThan30, isMan, isSmoking){
+  const img = document.querySelector("img");                   
+  if (olderThan30 && isMan && isSmoking == false){              
+    img.src = 'images/old-woman.jpg';
+    //laat deze foto zien van oude vrouw
+  } else if (olderThan30 == false && isMan && isSmoking == false){
+    img.src = 'images/young-woman.jpg';
+    //laat foto zien van jonge vrouw
+  } else if (olderThan30 && isMan == false && isSmoking == false){
+    img.src = 'images/old-man.jpg';
+    //laat foto zien van van oude man
+  } else if (olderThan30 == false && isMan && isSmoking){
+    img.src = 'images/young-woman-smoking.jpg';
+  } else if (olderThan30 && isMan == false && isSmoking){
+    img.src = 'images/old-man-smoking.jpg';
+  } else if (olderThan30 && isMan && isSmoking){
+    img.src = 'images/old-woman-smoking.jpg';
+  } else if (olderThan30 == false && isMan == false && isSmoking){
+    img.src = 'images/young-man-smoking.jpg';
+  } else {
+    img.src = 'images/young-man.jpg';
+    //laat foto zien van jonge man
+  }
+}
+
+
+const btn = document.querySelector('button');                   
+
+btn.addEventListener('click', function(){
+  const smoking = document.getElementById('smoking').value      
+  const firstName = document.getElementById('firstname').value; 
+  const age = document.getElementById('age').value;             
+  const gender = document.getElementById('gender').value;      
+  single1 = new Single(firstName, age, gender, smoking);       
+  showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking()); 
+  console.log(single1.firstName);
+})
+```
+
+In bovenstaand voorbeeld heb ik een Class met een constructor gebouwd, en daarin gebruik ik de this method. De this method verwijst naar het object die je aanmaakt bij de constructor. Daarna zet ik functies in die Class, om later naar te refereren, hierin staan bepaalde voorwaarden over de this methods. Als je dan (beneden in de code) op de button klikt, dan gaat er een anonieme functie af, waarin een nieuw object van de constructor van de class Single wordt gemaakt, met daarin de parameters die in ik boven in dit script heb aangemaakt. De ingevulde gegevens worden opgeslagen in de single1 (door de .value die achter de getElementById staat) en de functie showPicture wordt afgevuurd. In de parameters van showPicture worden de waardes geplaatst die in de drie functies daarboven zijn beschreven, dus dat zou dan true of false zijn. Hierdoor kan je conditions creëren, waardoor je de juiste informatie, op basis van de ingevulde gegevens van de gebruiker, kan laten zien. Dit wordt geplaats in de img variabele waar je een pad naar de image aan meegeeft.
+
+<img width="1280" alt="Schermafbeelding 2020-04-13 om 19 21 05" src="https://user-images.githubusercontent.com/59669604/79169348-811aea00-7dec-11ea-8c62-270368571fbd.png">
+
+<img width="1280" alt="Schermafbeelding 2020-04-13 om 19 21 26" src="https://user-images.githubusercontent.com/59669604/79169352-8415da80-7dec-11ea-8cea-d98c89c9dba4.png">
+
+<img width="1280" alt="Schermafbeelding 2020-04-13 om 19 21 33" src="https://user-images.githubusercontent.com/59669604/79169355-85df9e00-7dec-11ea-957e-3a9783dcb4ba.png">
 
 
 
