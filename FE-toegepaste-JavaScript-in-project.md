@@ -2,7 +2,7 @@
 
 ## Preview profile picture
 
-<img width="355" alt="Schermafbeelding 2020-04-12 om 18 23 33" src="https://user-images.githubusercontent.com/59669604/79116170-08824200-7d88-11ea-86a3-54123746c111.png">
+<img width="200" alt="Schermafbeelding 2020-04-12 om 18 23 33" src="https://user-images.githubusercontent.com/59669604/79116170-08824200-7d88-11ea-86a3-54123746c111.png">
 
 ``` javascript
 // bron: https://www.webtrickshome.com/faq/how-to-display-uploaded-image-in-html-using-javascript
