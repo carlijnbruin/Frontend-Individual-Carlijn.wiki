@@ -11,13 +11,13 @@ Wanneer ik opzoek ga naar een date, wil ik mij kunnen registreren op een datings
 
 ## Wat heb ik hieraan gedaan?
 
-**HTML is voor de structuur: **
+**HTML is voor de structuur:**
 Gebruiker kan zich stap voor stap registreren en een profiel aanmaken, waarbij de data van de gebruiker in de database wordt geplaats. Ook kan de gebruiker de data bewerken.
 
 **CSS is voor de lay-out:** 
 Gebruiker kan zich door de toegankelijke lay out registreren en maakt daarmee een profiel aan.
 
-**JavaScript is voor het gedrag (en fancy stuff): **
+**JavaScript is voor het gedrag (en fancy stuff):**
 Gebruiker kan zich door de toegangelijke lay out registreren, daarmee een profiel aanmaken en deze bewerken. Door middel van JavaScript krijg de gebruiker wat extra informatie, wat fancy stuff.
 
 ## Wat gebeurd er als er geen JavaScript toegepast wordt?
