@@ -31,14 +31,18 @@ Bij de input type date wordt er uitgerekend, wanneer de gebruiker bezig is met h
 Frontend JavaScript
 ``` javascript
 // bron: https://stackoverflow.com/questions/21336881/how-to-get-the-age-from-input-type-date-using-html-js
-function submitBday(){
-  let stringDate = "Jouw verjaardag is op: ";
-  const bdateInput = document.getElementById('bday').value;
-  const bday = +new Date(bdateInput);
-  stringDate += bdateInput + ", jij bent " + ~~ ((Date.now() - bday) / (31557600000)) + ".";
-  const theBday = document.getElementById('resultBday');
-  theBday.innerHTML = stringDate;
-};
+const inputDate = document.getElementById("bday");
+
+if (inputDate){																					// indien inputDate op die specifieke html page staat, voer dan de functie uit.
+inputDate.addEventListener("change", function(){				// wanneer een pagina laadt, heet het een event. Event 'change' wordt uitgevoerd in het geval dat de user iets veranderd in de input type.
+	 let stringDate = "Jouw verjaardag is op: ";
+	 const bdateInput = inputDate.value;									// haalt de waarde die is ingevuld uit de input type date
+	 const bday = +new Date(bdateInput);
+	 stringDate += bdateInput + ", jij bent " + ~~ ((Date.now() - bday) / (31557600000)) + "."; // Hier wordt de leeftijd uitgerekend
+	 const theBday = document.getElementById("resultBday");
+	 theBday.innerHTML = stringDate;											// hier komt het allemaal in theBday (p) te staan in de HTML.
+	})
+}
 ```
 
 <img width="360" alt="Schermafbeelding 2020-04-12 om 18 21 41" src="https://user-images.githubusercontent.com/59669604/79074055-7b3ce000-7cea-11ea-8b3f-6ae4e5ef0dad.png">
@@ -51,10 +55,14 @@ Wanneer de gebruiker een profielfoto uploadt, ziet de gebruiker direct een previ
 
 ``` javascript
 // bron: https://www.webtrickshome.com/faq/how-to-display-uploaded-image-in-html-using-javascript
-var loadFile = function(event) {                          
-	var image = document.getElementById('output');         
-	image.src = URL.createObjectURL(event.target.files[0]);
-};
+const profilePic = document.getElementById("inputProfilePic");
+
+if(profilePic){																					// indien profilePic op die specifieke html page staat, voer dan de functie uit.
+	profilePic.addEventListener("change", function(event){ // wanneer een pagina laadt, heet het een event. Event 'change' wordt uitgevoerd in het geval dat de user iets veranderd in de input type.
+		const image = document.getElementById("output");    // de img tag waar de geuploade afbeelding in gepreviewd wordt.
+		image.src = URL.createObjectURL(event.target.files[0]);
+	})
+}
 ``` 
 
 Links met JavaScript, rechts zonder JavaScript:
@@ -66,8 +74,20 @@ Links met JavaScript, rechts zonder JavaScript:
 Ik heb ervoor gezorgd dat je met JavaScript een ingevuld formulier met 1 knop leeg kan maken. Dit kan je eventueel ook met HTML doen, maar ik vond dit meer bij 'gedrag' passen, in plaats van 'structuur' waar HTML voor dient. En je kan het ook zonder reset button doen, dat zie je heel veel bij formulieren.
 
 ``` javascript
-function resetForm(id_resetForm){
-  document.getElementById(id_resetForm).reset();
+const resetButton = document.getElementById("resetButton");
+
+if (resetButton){
+	const myFormIndex = document.getElementById("signUpForm");
+	const myFormText = document.getElementById("addTextForm");																			// indien resetButton op die specifieke html page staat, voer dan de functie uit.
+	if (myFormIndex){
+		resetButton.addEventListener("click", function(){
+			myFormIndex.reset();
+		})
+	} else if (myFormText) {
+		resetButton.addEventListener("click", function(){
+			myFormText.reset();
+		})
+	}
 }
 ```
 
@@ -79,10 +99,16 @@ Dit is enkel een fancy element, maar heeft verder geen nut voor het registreren.
 
 Frontend JavaScript
 ``` javascript
-const myButton = document.getElementById("loveButton");
-const myText = document.getElementById("clickText");
+const myButton = document.getElementById("loveButton");	// global variable
 
-let clicked = 0;
+if(myButton){ 																					// alleen uitvoeren als myButton aanwezig is
+	const myText = document.getElementById("clickText");
+	let clicked = 0;
+	myButton.addEventListener('click', function handleClick() {
+		clicked++;
+		myText.innerText = `Je hebt ${clicked} keer op mij geklikt!`;
+	})
+}
 ```
 
 <img width="288" alt="Schermafbeelding 2020-04-12 om 17 24 45" src="https://user-images.githubusercontent.com/59669604/79074571-79285080-7ced-11ea-8295-806dc245df3f.png">
@@ -90,6 +116,16 @@ let clicked = 0;
 ### Alert box
 
 Dit is ook enkel een fancy element, maar is niet perse nodig bij het registreren.
+
+``` javascript
+const alertButton = document.getElementById("alertBox");
+
+if (alertButton){																				// indien alertButton op die specifieke html page staat, voer dan de functie uit.
+alertButton.addEventListener("click", function(){
+	 alert("Weet u zeker dat u alles goed heeft ingevuld? Dan word je profiel nu aangemaakt!");
+	})
+}
+```
 
 <img width="450" alt="Schermafbeelding 2020-04-12 om 18 44 49" src="https://user-images.githubusercontent.com/59669604/79074615-b7257480-7ced-11ea-9297-60a387b65713.png">
 
