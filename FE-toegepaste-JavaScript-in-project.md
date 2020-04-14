@@ -112,7 +112,6 @@ Doormiddel van 'inputDate.value', haal je de waarde die ingevuld is bij het inpu
 ## Find the match //in extra file
 
 ``` javascript
-```javascript
 class Single{                                                
   constructor(firstname, age, gender, smoking){              
     this.firstName = firstname;                              
