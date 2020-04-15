@@ -1,6 +1,6 @@
 <img width="1200" alt="Schermafbeelding 2020-04-12 om 11 45 05" src="https://user-images.githubusercontent.com/59669604/79065769-13b76e00-7cb3-11ea-9fec-687910fe507b.png">
 
-# Hoisting :sparkles: 
+# Hoisting
 
 De browser pakt alle declarations van variabele. Dat betekent dat alle variabele declarations en named functions naar de top van de file gaan. Niet letterlijk, maar figuurlijk. Op die manier leest javascript door je code heen. Daardoor kan het langer duren om de content daadwerkelijk te laten zien aan de gebruiker, wat ‘vertraging’ oplevert. Stel dat je een `console.log()` boven een variabele declaration zet, dan krijg je undefined, omdat de variabele declaration naar de top van de file is gegaan, maar de value wel daaronder is gebleven, die de `console.log()` dan niet kan vinden.
 
