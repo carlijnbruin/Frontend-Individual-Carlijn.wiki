@@ -2,7 +2,7 @@ https://www.sitepoint.com/demystifying-javascript-variable-scope-hoisting/ NOG N
 
 <img width="1000" alt="Schermafbeelding 2020-04-12 om 11 52 56" src="https://user-images.githubusercontent.com/59669604/79065917-2da58080-7cb4-11ea-861d-e7b9a9e4e527.png">
 
-# Scoping :sparkles: 
+# Scoping
 
 ## Global scope (in de root van de file):
 
@@ -24,8 +24,7 @@ Console.log(number);
 //10
 ```
 
-
-## Local scope (in een functie, is alleen te bereiken binnen de functie, dus dan moet je de functie aanroepen):
+## Local scope (in een functie, deze is alleen te bereiken binnen de functie, dus dan moet je de functie aanroepen):
 
 ``` javascript
 Function calc() {
@@ -37,9 +36,9 @@ Console.log(number);
 // undefined
 ```
 
-want console.log staat buiten de function en dan kan hij de number dus niet oproepen.
+Het is `undefined` omdat de `Console.log(number);` buiten de function staat en dan kan hij `Var number = 10;` dus niet gebruiken.
 
-Maar als je `console.log(calc())` doet
+Maar als je `console.log(calc())` uitvoert, dan wel.
 
 `// 10`
 
@@ -47,7 +46,7 @@ Bron: https://www.youtube.com/watch?v=hTU1OSbnov8&list=TLPQMDcwNDIwMjA4GsLE2MSqT
 
 ## Block scope 
 
-Als je bv. Een conditional statement of loops, wat daarin zit, binnen de curly brackets, is een block scope.
+De code die binnen de curly brackets van een conditional statement of loop staat, is een block scope.
 
 ``` javascript
 If() {
@@ -57,7 +56,7 @@ If() {
 }
 ```
 
-Bij een block statement heb je wel toegang tot wat er tussen de brackets zit, dus toegang tot de block statement. Je hebt dus toegang tot een variabele binnen deze conditional statement, net zoals bij een loop en dat soort dingen.
+Bij een block statement heb je wel toegang tot wat er tussen de brackets zit, dus toegang tot de block statement. Je hebt dus toegang tot een variabele binnen deze conditional statement, net zoals bij een loop, etc.
 
 _Voorbeeld:_
 
@@ -72,11 +71,11 @@ Console.log(a);
 
 ## Function scope 
 
-De scope die binnen de curly brackets van een function zit. Dus een local scope van die specifieke function. Zit altijd binnen een functie.
+Een function scope is een scope die binnen de curly brackets van een function zit. Dus een local scope van die specifieke function. Een function scope zit altijd binnen een functie.
 
 ## Let en const
 
-Const kan je later niet veranderen, let wel. De leraar heeft gezegd dat je zoveel mogelijk const moet gebruiken.
+`Const` kan je later niet veranderen en `let` wel. Ik heb begrepen dat je zoveel mogelijk `const` moet gebruiken.
 
 _Voorbeeld:_
 
@@ -90,7 +89,7 @@ EXAMPLE = 20;
 
 * Als je meerdere functies heb kan je niet dezelfde global variabele naam gebruiken. Elke variabele moet dan een andere naam hebben. In elke functie kan je wel een soort van zelfs local variabele hebben.
 
-* Neemt meer space in van de browser, more resource heavy. Bij local scopes heb je enkel die bepaalde ruimte van de function nodig, wanneer de functie aangeroepen wordt, van alles wat daarin staat = less recource heavy.
+* Het neemt meer ruimte in van de browser, more resource heavy. Bij local scopes heb je enkel die bepaalde ruimte van de function nodig, wanneer de functie aangeroepen wordt, van alles wat daarin staat = less recource heavy.
 
 ## Hoe heb ik dit toegepast in mijn eigen project?
 
