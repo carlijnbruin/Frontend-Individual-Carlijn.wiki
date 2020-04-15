@@ -2,7 +2,7 @@
 
 # Hoisting :sparkles: 
 
-De browser pakt alle declarations van variabele. Dat betekent dat alle variabele declarations en named functions naar de top van de file gaan. Niet letterlijk, maar figuurlijk: op die manier leest javascript door je code heen. Daardoor kan het langer duren om de content daadwerkelijk te laten zien aan de gebruiker, wat ‘vertraging’ oplevert. Als je bv. een console.log() boven een variabele declaration zet, krijg je undefined, omdat de variabele declaration naar boven is gegaan, maar de value wel daaronder is gebleven, die hij dan niet kan vinden zegmaar.
+De browser pakt alle declarations van variabele. Dat betekent dat alle variabele declarations en named functions naar de top van de file gaan. Niet letterlijk, maar figuurlijk. Op die manier leest javascript door je code heen. Daardoor kan het langer duren om de content daadwerkelijk te laten zien aan de gebruiker, wat ‘vertraging’ oplevert. Stel dat je een `console.log()` boven een variabele declaration zet, dan krijg je undefined, omdat de variabele declaration naar de top van de file is gegaan, maar de value wel daaronder is gebleven, die de `console.log()` dan niet kan vinden.
 
 Hoisting gebeurd automatisch en dat komt omdat JavaScript eigenlijk 2 keer door de code heengaat. Compile en run time. 
 
@@ -14,9 +14,9 @@ Var b = “second”;
 Var c = “third”;
 ```
 
-Dus hij pakt var a, b en c uit de code en voordat hij iets laat zien in de browser, stopt hij ze bovenin de website, on top of the file. Je kan de code dan altijd overal vanuit de code pakken.
+Hij pakt dus 'var a, b en c' uit de code en voordat hij iets laat zien in de browser, stopt hij ze bovenin de website: on top of the file. Je kan de code dan altijd overal vanuit de code gebruiken.
 
-_Als je bv dit doet:_
+_Stel dat je onderstaande code uitvoert:_
 
 ``` javascript
 Var a = “first”;
@@ -29,9 +29,9 @@ Var d = ‘fourth’;
 // undefined
 ```
 
-Dan krijg je undefined, omdat hij var d niet kan vinden. Deze wordt aangemaakt, na de console.log(). dus wanneer de console.log(d) afgaat, kan hij var d nog niet zien. Daarom krijg je undefined.
+Dan is de uitkomst `undefined`, omdat de `console.log()` `Var d = ‘fourth’;` niet kan vinden. De reden hiervoor is dat deze aangemaakt wordt na de `console.log()`. Dus wanneer de `console.log(d)` afgaat, kan hij `Var d = ‘fourth’;` nog niet zien. Daarom krijg je undefined.
 
-_Indien je dit bv doet, doet hij het wel goed:_
+_Stel dat je de volgende code uitvoert, dan doet hij het wel:_
 
 ``` javascript
 Var a = “first”;
@@ -45,7 +45,7 @@ Var d;
 // fourth
 ```
 
-Dit komt door hoisting. Je geeft een waarde aan var d mee, waardoor hij al voor de console.log weet wat er in var d zit, waardoor hij deze kan loggen met fourth.
+Dit komt door **hoisting**. Je geeft een value aan 'var d' mee, waardoor de `console.log()` van te voren al weet wat er in 'var d' zit, waardoor hij deze kan loggen met 'fourth'.
  
 ## Named function en hoisting:
 
@@ -61,19 +61,21 @@ Function example(){
 //10 (= een named function)
 ```
 
-In dit geval kan het dus wel, dat hij 10 teruggeeft! Dit komt omdat hij de function uit de code haalt en het boven in de file/browser plaatst, zodat je het op elke plaats in de code kan gebruiken, omdat het gehoisted is.
+In dit geval kan het wel, dat hij 10 logt. Dit komt omdat `console.log()` de function uit de code haalt en het figuurlijk boven in de file/browser plaatst, zodat je de function op elke plaats in de code kan gebruiken, omdat het gehoisted is.
 
-### Nadelen hoisting (enkel als je echt heeeel veel code hebt, voor een hele grote website bv.):
+### Nadelen hoisting
 
-* Als je teveel code hoist, kan het space opnemen van de browser (net zoals bij global scopes het geval is, daarbij kan je ook overal bij de code komen), voordat de gebruiker daadwerkelijk content in de browser ziet. Waardoor het iets langer kan duren voordat de gebruiker de content daadwerkelijk ziet. Om deze reden wil je niet (teveel) code hoisten als je een hele lange code hebt, tenzij je er een goede reden voor hebt. 
+Er komen vooral nadelen bij kijken als je echt heel veel code hebt, voor een hele grote website bijvoorbeeld.
 
-Probeer dus teveel te vermijden, tenzij je er een goede reden voor hebt om wel gebruik te maken van hoisten. Hoe vermijd je hoisting?
+* Als je teveel code hoist, kan het ruimte opnemen van de browser (net zoals bij global scopes het geval is, daarbij kan je ook overal vanuit de code, code van de global scope gebruiken), voordat de gebruiker daadwerkelijk content in de browser ziet. Hierdoor kan het iets langer duren voordat de gebruiker de content daadwerkelijk ziet. Om deze reden wil je niet (teveel) code hoisten (indien je een hele lange code hebt), tenzij je er een goede reden voor hebt. 
 
-- Don’t declare variables outside of functions (global scopes), maar plaats ze binnen functies.
+Probeer dus teveel hoisten te vermijden, tenzij je er een goede reden voor hebt om wel gebruik te maken van hoisten. Hoe vermijd je hoisting?
+
+- Declareer variabele niet buiten functies (global scopes), maar plaats ze binnen functies.
 
 ### Voordelen hoisting
 
-* Je kan overal vanuit de code, de juiste variabele en functies gebruiken.
+* Je kan overal vanuit de code, de juiste variabele en functies gebruiken (zoals bij global scopes).
 
 ## Mijn jobstory
 
@@ -93,7 +95,7 @@ myButton.addEventListener("click", function handleClick() {
 let clicked = 0;
 // Uncaught SyntaxError: Identifier 'clicked' has already been declared
 ```
-In dit voorbeeld maak ik eerst een global variabele aan, myButton. Dit is de button, waarop ik daaronder een addEventListener plaats. Onder de functie geef ik pas een waarde mee aan de clicked variabele. Hierdoor kon de functie die daarboven staat, deze variabele nog niet vinden (JavaScript leest van boven naar beneden, en wanneer een code gedeclareerd wordt, dus wanneer er een waarde in wordt gezet, dan vliegt hij figuurlijk naar boven). Hij was namelijk boven de functie wel gedefinieerd, maar niet gedeclareerd. Hierdoor ontstaat een error.
+In dit voorbeeld maak ik eerst een global variabele aan, `const myButton = document.getElementById("loveButton");`. Dit is de button, waarop ik daaronder een `.addEventListener` plaats. Onder de functie geef ik pas een waarde mee aan de `let clicked;` variabele. Hierdoor kan de functie die daarboven staat, deze variabele nog niet vinden (JavaScript leest van boven naar beneden en wanneer een code gedeclareerd wordt, dus wanneer er een waarde in wordt geplaatst, dan vliegt hij figuurlijk naar boven). Hij was namelijk boven de functie wel gedefinieerd, maar niet gedeclareerd. Hierdoor ontstaat een error.
 
 Hierdoor zou de code wel werken:
 
@@ -110,7 +112,7 @@ if(myButton){ 																					// alleen uitvoeren als myButton aanwezig is
 }
 ```
 
-Deze code werkt, omdat hier de variabele gedeclareerd en gedefinieerd wordt binnen de functie, waar hij nodig is. Daardoor kan de functie de variabele vinden.
+Deze code werkt wel, omdat hier de variabele gedeclareerd en gedefinieerd wordt binnen de functie, waar hij nodig is. Daardoor kan de functie de variabele vinden.
 
 _Bronnen_
 * Afbeelding: https://poetsandquants.com/2018/01/24/average-gmat-scores-at-the-pq-top-50/
