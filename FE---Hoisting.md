@@ -29,7 +29,7 @@ Var d = ‘fourth’;
 // undefined
 ```
 
-Dan krijg je undefined, omdat hij var d niet kan vinden en er geen value in zit. Omdat de variabele een value krijgt ‘na’ de console.log.
+Dan krijg je undefined, omdat hij var d niet kan vinden. Deze wordt aangemaakt, na de console.log(). dus wanneer de console.log(d) afgaat, kan hij var d nog niet zien. Daarom krijg je undefined.
 
 _Indien je dit bv doet, doet hij het wel goed:_
 
@@ -45,7 +45,7 @@ Var d;
 // fourth
 ```
 
-Dit komt door hoisting.
+Dit komt door hoisting. Je geeft een waarde aan var d mee, waardoor hij al voor de console.log weet wat er in var d zit, waardoor hij deze kan loggen met fourth.
  
 ## Named function en hoisting:
 
