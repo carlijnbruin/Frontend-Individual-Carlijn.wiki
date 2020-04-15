@@ -1,8 +1,8 @@
 <img width="800" alt="Schermafbeelding 2020-04-12 om 11 39 21" src="https://user-images.githubusercontent.com/59669604/79065646-562c7b00-7cb2-11ea-8f9f-edd8cbb8e64c.png">
 
-# Closures :sparkles: 
+# Closures
 
-De combinatie van een samen gebundelde functie, met referenties naar de surrounding state. Het geeft je toegang tot een outer function’s scope van een inner functie. Dus het gebruik van variabele die buiten de functie staan, in een functie. (= Dus een variabele die buiten een functie staat, is beschikbaar binnen een functie.)
+Closure is de combinatie van een samen gebundelde functie, met referenties naar de surrounding state. Het geeft je toegang tot een outer function scope van een inner function. Dus het gebruik van variabele die buiten de functie staan, in een functie (= Dus een variabele die buiten een functie staat, is beschikbaar binnen een functie).
 
 **Voorbeeld:**
 
@@ -16,7 +16,7 @@ Function printName() {
 printName()
 ```
 
-Elke scope heeft toegang tot alles buiten die scope.
+Elke scope heeft toegang tot alles buiten die scope, maar dit werkt niet andersom, van buiten naar binnen.
 
 
 **Een ander voorbeeld:**
@@ -35,7 +35,7 @@ printName()
 // Arnold
 ```
 
-**Hij pakt dus de meest recente value.**
+**Hij pakt dus de meest recente value, in dit geval `myName = “Arnold”`.**
 
 **Nog een voorbeeld:**
 
@@ -57,7 +57,7 @@ printName()
 // Arnold Heleen
 ```
 
-Dit is een manier hoe je closures kan gebruiken, maar is niet de meest useful manier. De meest useful manier van closures is **een functie in een functie**.
+Dit is een manier van hoe je closures kan gebruiken, maar is niet de meest gebruikte manier. De meest gebruikte manier van closures is **een functie in een functie**.
 
 **Voorbeeld:**
 
@@ -80,7 +80,7 @@ newFunction(‘inside’)
 // Hi
 ```
 
-De innerFunction houdt telkens de outerFunction in de gaten. Ook wanneer hij is gestopt met executen. De return function in dit geval kijkt dus in de parent function, en kan const outer2 ook zien en console loggen. Hij komt daar dus ook bij. Alles in de outerfunction is beschikbaar in de innerfunction. Alles wat in een scope zit, heeft toegang tot wat er in de scopes daarbuiten zit, ook wanneer de outerfunction is gestopt met executing. 
+De innerFunction houdt telkens de outerFunction in de gaten. Ook wanneer hij is gestopt met het uitvoeren. De return function in dit geval kijkt dus in de parent function, en kan `Const outer2 = ‘Hi’` ook vinden loggen. Hij komt daar dus ook bij. Alles in de outerfunction is beschikbaar in de innerfunction. Alles wat in een scope zit, heeft toegang tot wat er in de scopes daarbuiten zit, ook wanneer de outerfunction is gestopt met het uitvoeren van de code. 
 
 **Nog een makkelijk voorbeeld van Closure:**
 
@@ -94,9 +94,11 @@ Var addTo = function(){
 Console.dir(addTo);
 ```
 
-Door `dir`, kan je goed zien dat er een closure in de function zit, het geeft je extra informatie over de functie. Je kon ook doen `console.log(addTo());`, dan zou je 5 krijgen. Dit is ook een voorbeeld van Closure. Vanuit de inner function kan je alles van buiten de functie pakken, maar niet andersom. Vanuit de innerfunctie kijkt hij of het daar zit, zit het daar niet in, dan gaat hij naar een functie daarboven (parent functie bijv.), zit ie daar niet dan kijkt ie daar weer boven, etc etc, dus je gaat aldoor een stukje uit die scope vandaan, tot dat je de variabele vindt.
+Door `dir`, kan je goed zien dat er een closure in de function zit, het geeft je extra informatie over de functie. Je kon ook `console.log(addTo());` doen, dan zou de uitkomst 5 zijn. Dit is ook een voorbeeld van Closure. Vanuit de inner function kan je alle code van buiten de functie gebruiken, maar niet andersom. Vanuit de innerfunctie kijkt hij of hij het in de huidige innerfunctie kan vinden, zit het daar niet in, dan gaat hij naar een functie daarboven (parent functie bijvoorbeeld.), kan hij hem daar niet vinden, dan kijkt hij daar weer boven, etc. dus je gaat aldoor een stukje uit die scope vandaan, tot dat je de variabele vindt.
 
-**Nog een voorbeeld van closure.** Stel je hebt twee functies en je wilt ze allebei op hetzelfde moment af laten gaan. (Even iets anders, wat uitleg over setInterval. Voorbeeld: setInterval(timeIt, 500), zegt dat de functie timeIt elke 500 miliseconden uitgevoerd moet worden). Stel je wilt de ene functie om de 500 miliseconden af willen gaan en de ander om de 300 miliseconden, dan kan dit ook door de functie aan te roepen en ze verschillende parameters mee te geven.
+**Nog een voorbeeld van closure.** 
+
+Stel je hebt twee functies en je wilt ze allebei op hetzelfde moment af laten gaan. (Even iets anders, wat uitleg over setInterval. Voorbeeld: setInterval(timeIt, 500), zegt dat de functie timeIt elke 500 miliseconden uitgevoerd moet worden). Stel je wilt de ene functie om de 500 miliseconden af willen laten gaan en de ander om de 300 miliseconden, dan kan dit ook door de functie aan te roepen en ze verschillende parameters mee te geven.
 
 **Voorbeeld van wat niet werkt:**
 
@@ -110,7 +112,7 @@ Function rainbow(){
 Unicorn ();
 ```
 
-(Dit kan niet! Want je komt niet in de innerscope. De function Unicorn komt wel bij de outer scopes, maar je kan niet vanuit de outer scopes, op deze manier, bij de inner function komen. Dus dit werkt niet. Unicorn () is out of scope.)
+(Dit kan niet! Want je komt niet van de global scope in de local scope. Dus dit werkt niet. Unicorn () is out of scope.)
 
 **Voorbeeld van wat wel werkt:**
 
@@ -124,7 +126,7 @@ Function rainbow(){
 Rainbow();
 ```
 
-Je hebt nu 1 counter aangemaakt. Maar stel dat je nu twee keer `Rainbow()`; onder de outer function zet, dan heb je twee counters aangemaakt! Dit komt dan in de memory te staan. Elke keer dat je de functie rainbow() aanroept, is er een nieuwe function unicorn() declared en defined. Hierdoor kan je ervoor zorgen dat function rainbow() niet aldoor hetzelfde doet en zich hetzelfde gedraagt, maar ook een keer anders, door het bv. andere parameters mee te geven. Elke keer als je dus een andere parameter meegeeft aan rainbow() reageert ie anders. 
+Je hebt nu 1 counter aangemaakt. Maar stel dat je nu twee keer `Rainbow()`; onder de outer function zet, dan heb je twee counters aangemaakt. Dit komt dan in de memory te staan. Elke keer dat je de `Function rainbow()` aanroept, is er een nieuwe `Function Unicorn()` declared en defined. Hierdoor kan je ervoor zorgen dat `Function rainbow()` niet aldoor hetzelfde doet en zich hetzelfde gedraagt, maar ook een keer anders, door het bijvoorbeeld andere parameters mee te geven. Elke keer als je dus een andere parameter meegeeft aan `Function rainbow()` reageert het anders. 
 
 **Nog een voorbeeld:**
 
@@ -142,15 +144,13 @@ btn.addEventListener('click', function(){
 })
 ```
 
-Bij de regel:
-`showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());`
-Wordt wanneer op de button wordt geklikt, door middel van de addEventListener, onder andere deze regel code uitgevoerd. In de parameters van de functie showPicture, geef je 3 andere functies neer, die na gaan wanneer een conditie waar of niet waar is. showPicture heeft dan weer allerlei if else statements, die ervoor zorgen dat de gebruiker de juiste image te zien krijgt, aan de hand van de ingevulde gegevens. Deze regel is geloof ik ook een Higher Order Function. Je hebt dus in ieder geval vanuit deze functie toegang tot de drie functies die in de parameters meegegeven wordt, maar niet andersom. Eerst moet de button ingeklikt worden, wil de showPicture functie afgaan. 
+Bij de code regel `showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());`, wordt wanneer er op de button wordt geklikt, door middel van de `.addEventListener`, onder andere deze regel code uitgevoerd. In de parameters van de `showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());`, geef je 3 andere functies mee, die na gaan wanneer een conditie true or false is. `showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());` heeft dan weer verschillende if else statements, die ervoor zorgen dat de gebruiker de juiste image te zien krijgt, aan de hand van de ingevulde gegevens. Dit is ook een voorbeeld van een Higher Order Function. Je hebt dus in ieder geval vanuit deze functie toegang tot de drie functies die in de parameters meegegeven wordt, maar niet andersom. Eerst moet de button geklikt worden, wil de `showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking());` functie afgaan. 
 
-**Closure = a function being closed in another function. Je kan vanuit de functie de outerfunction variabelen gebruiken, niet andersom.**
+**Korte beschrijving: closure is a function being closed in another function. Je kan vanuit de functie de outerfunction variabelen gebruiken, niet andersom.**
 
 <img width="331" alt="Schermafbeelding 2020-03-20 om 12 31 10" src="https://user-images.githubusercontent.com/59669604/77159971-b3178580-6aa6-11ea-8020-6a9e45985ac3.png">
 
-## Hoe zou ik Closure in mijn job story kunnen toepassen?
+## Hoe zou ik Closure in mijn job story toe kunnen passen?
 
 Het voorbeeld die ik hierboven uitleg, is een goed voorbeeld van hoe ik closure toepas in mijn eigen feature.
 
@@ -188,9 +188,7 @@ if (resetButton){
 }
 ```
 
-Hierbij heb ik vanuit beide anonieme functies, toegang tot de variabele die buiten de functie staat. Ik heb dus toegang tot de outer function, dus tot de myFormText en myFormIndex variabelen, maar niet andersom. 
-
-**Meer voorbeelden staan hierboven ook in deze wiki.**
+Hierbij heb ik vanuit beide anonieme functies, toegang tot de variabele die buiten de functie staat. Ik heb dus toegang tot de outer function, dus tot de `const myFormIndex = document.getElementById("signUpForm");` en const `myFormText = document.getElementById("addTextForm");` variabelen, maar niet andersom. 
 
 _Bron:_
  
