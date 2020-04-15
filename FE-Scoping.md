@@ -1,5 +1,3 @@
-https://www.sitepoint.com/demystifying-javascript-variable-scope-hoisting/ NOG NAAR KIJKEN
-
 <img width="1000" alt="Schermafbeelding 2020-04-12 om 11 52 56" src="https://user-images.githubusercontent.com/59669604/79065917-2da58080-7cb4-11ea-861d-e7b9a9e4e527.png">
 
 # Scoping
@@ -110,25 +108,25 @@ inputDate.addEventListener("change", function(){
 }
 ```
 
-Hierbij gebruik ik local variables, omdat ik ze daarbuiten niet meer nodig heb, maar enkel bij de `input type = date`. Daardoor heeft het geen zin voor mij om bv. de `const stringDate` als global scope in mijn code te plaatsen, maar is local goed. Je komt dus alleen bij deze variabele als je iets in de variabele inputDate veranderd. Ik heb de inputDate boven de if statement gezet, omdat JavaScript van boven naar beneden leest. Stel dat ik deze onder de functie pas een waarde mee zou geven, dan kan hij de variabele niet vinden en werkt de functie dus niet, want hij wordt enkel uitgevoerd indien er een variabele inputDate aanwezig is, door middel van de if statement om de addEventListener met functie heen.
+Hierbij gebruik ik local variables, omdat ik ze daarbuiten niet meer nodig heb, maar enkel bij de `input type = "date"`. Daardoor heeft het geen zin voor mij om de `let stringDate = "Jouw verjaardag is op: ";` als global scope in mijn code te plaatsen, maar is local prima. Je komt dus alleen bij deze variabele als je iets in de `input type = "date"` veranderd. Ik heb de `const inputDate` boven de `if` statement gezet, omdat JavaScript van boven naar beneden leest. Stel dat ik deze onder de functie pas een waarde mee zou geven, dan kan hij de variabele niet vinden en werkt de functie dus niet, want hij wordt enkel uitgevoerd indien er een variabele `const inputDate = document.getElementById("bday");` aanwezig is, door middel van de `if` statement om de `inputDate.addEventListener("change", function(){..}` heen.
 
 **Hier nog een eigen voorbeeld:**
 
 ``` javascript
-const btn = document.querySelector('button');                   // global scope, overal te gebruiken in de code
-
+const btn = document.querySelector('button');   
+                
 btn.addEventListener('click', function(){
-  const smoking = document.getElementById('smoking').value      // local scope
-  const firstName = document.getElementById('firstname').value; // waarde die in firstname wordt gegeven
-  const age = document.getElementById('age').value;             // waarde die in age wordt gegeven
-  const gender = document.getElementById('gender').value;       // waarde die in gender wordt gegeven
-  single1 = new Single(firstName, age, gender, smoking);        // nieuwe object aanmaken, van het type (class) Single (kan dus bv ook auto zijn), refereert naar de constructor. / closure
-  showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking()); // higher order function - in functie andere functie aanroepen.
+  const smoking = document.getElementById('smoking').value      
+  const firstName = document.getElementById('firstname').value; 
+  const age = document.getElementById('age').value;             
+  const gender = document.getElementById('gender').value;       
+  single1 = new Single(firstName, age, gender, smoking);        
+  showPicture(single1.olderThan30(), single1.isMan(), single1.isSmoking()); 
   console.log(single1.firstName);
 })
 ```
 
-Hier heb ik ook een global variabele gebruikt, de btn variabele. Vanuit elke functie kan ik hier bij en kan ik deze btn dus gebruiken. Dit is hetzelfde verhaal als het voorbeeld die ik hierboven geef. Je moet eerst de btn een waarde geven, en dan pas kan je er een addEventListener op zetten. Anders ziet JavaScript de button nog niet, en wat er niet is, daar kan hij ook geen addEventListener op plaatsen. Daarnaast zitten er binnen deze functie nog meer variabelen met een getElementById. Deze variabele kan je enkel gebruiken binnen de functie, vanuit buiten de functie, kan je deze variabele niet gebruiken. Dit is dus een goed voorbeeld van local variables. Vanuit buiten, kan je geen variabele van binnen de functie pakken, maar vanuit binnen kan je wel variabele vanuit buiten pakken en gebruiken.
+Hier heb ik ook een global variabele gebruikt, de `const btn = document.querySelector('button');` variabele. Vanuit elke functie kan ik deze variabele gebruiken. Dit is hetzelfde verhaal als het voorbeeld die ik hierboven laat zien. Je moet eerst de `const btn = document.querySelector('button');` neerzetten, en dan pas kan je er een `addEventListener` op zetten. Anders ziet JavaScript de button niet, en wat er niet is, daar kan hij ook geen `addEventListener` op plaatsen. Daarnaast zitten er binnen deze functie nog meer variabelen met een `document.getElementById()`. Deze variabele kan je enkel gebruiken binnen de functie, vanuit buiten de functie, kan je deze variabele niet gebruiken. Dit is dus een goed voorbeeld van local variables. Vanuit buiten, kan je geen variabele van binnen de functie gebruiken, maar vanuit binnen kan je wel variabele vanuit buiten de functie gebruiken.
 
 _Bron:_
 * mmtuts. (2018a). 17: Let and Const Variables | JavaScript Block Scope and Function Scope | JavaScript Tutorial [Videobestand]. Geraadpleegd van https://www.youtube.com/watch?v=aK_nuUAdr8E&list=TLPQMDcwNDIwMjA4GsLE2MSqTQ&index=2
