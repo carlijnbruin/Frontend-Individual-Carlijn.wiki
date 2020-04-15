@@ -18,15 +18,14 @@ if(profilePic){
 
 ### Uitleg code
 
-Deze code zorgt ervoor dat wanneer een gebruiker een profielfoto upload, dat je dan gelijk een preview van de afbeelding ziet. De afbeelding komt in de image tag #output. Dit gebeurd enkel wanneer de id inputProfilePic op de html site te vinden is, anders niet.
+Deze code zorgt ervoor dat wanneer een gebruiker een profielfoto upload, ze gelijk een preview van de afbeelding zien. De afbeelding komt in de `const image = document.getElementById("output");` te staan. Dit gebeurd enkel wanneer de `const profilePic = document.getElementById("inputProfilePic");` op de html site te vinden is, anders niet.
 
 ## Click button
 
 <img width="288" alt="Schermafbeelding 2020-04-12 om 17 24 45" src="https://user-images.githubusercontent.com/59669604/79116283-539c5500-7d88-11ea-976d-29dc0a64403a.png">
 
 ``` javascript
-const myButton = document.getElementById("loveButton");	// global variable
-
+const myButton = document.getElementById("loveButton");
 if(myButton){ 																					// alleen uitvoeren als myButton aanwezig is
 	const myText = document.getElementById("clickText");
 	let clicked = 0;
@@ -39,9 +38,9 @@ if(myButton){ 																					// alleen uitvoeren als myButton aanwezig is
 
 ### Uitleg code
 
-Deze event handler zorgt ervoor dat wanneer je op de button klikt #loveButton, dat je dan krijgt te zien hoevaak je op die button hebt geklikt. Dit komt door de clicked++, die er telkens 1 bij op telt, wanneer je klikt. Dit weergeeft hij in een <p> tag (#clickText). Dit gebeurd enkel wanneer de id loveButton op de html site te vinden is, anders niet.
+Deze event handler zorgt ervoor dat wanneer je op de button klikt `const myButton = document.getElementById("loveButton");` button klikt, dat je dan krijgt te zien hoevaak je op die button hebt geklikt. Dit komt door de `clicked++`, die er telkens 1 bij op telt, wanneer je op de button klikt. Dit weergeeft hij in een <p> tag `const myText = document.getElementById("clickText");`, door middel van `myText.innerText = ""`. Dit gebeurd enkel wanneer de `const myButton = document.getElementById("loveButton");` op de html site te vinden is, anders niet.
 
-## Alert box, voordat profiel wordt aangemaakt
+## Alert box, voordat een profiel daadwerkelijk wordt aangemaakt
 
 <img width="450" alt="Schermafbeelding 2020-04-12 om 18 44 49" src="https://user-images.githubusercontent.com/59669604/79116385-a5dd7600-7d88-11ea-8799-479579cd7ca4.png">
 
@@ -57,7 +56,7 @@ alertButton.addEventListener("click", function(){
 
 ### Uitleg code
 
-Deze functie heb ik op de button van de een na laatste pagina geplaatst. Wanneer daarop geklikt wordt, krijg je deze alert te zien. Mocht je er toch niet zeker van zijn, dan kan je altijd nog met het pijltje terug naar de vorige pagina. Wel tevreden? Dan klik je op OK! Dit gebeurd enkel wanneer de id alertBox op de html site te vinden is, anders niet.
+Deze functie heb ik op de button van de een na laatste HTML pagina geplaatst. Wanneer er op de `const alertButton = document.getElementById("alertBox");` button geklikt wordt, krijg je een alert te zien. Mocht je er toch niet zeker van zijn dat je een profiel aan wil maken, dan kan je altijd nog met het pijltje terug naar de vorige pagina. Wel tevreden? Dan klik je op OK! Dit gebeurd enkel wanneer de `const alertButton = document.getElementById("alertBox");` op de html site te vinden is, anders niet.
 
 ## Reset button in formulier
 
@@ -83,7 +82,7 @@ if (resetButton){
 
 ### Uitleg code
 
-Ik heb speciaal voor Frontend een reset button in het design gecreëerd. Wanneer je op die button klikt, gaat deze functie af, die het ingevulde formulier met 1 knop leegt. Dit gebeurd enkel wanneer de id resetButton is gevonden in de html, is deze gevonden? Dan voer hij een specifieke functie af, enkel wanneer het juiste id formulier gevonden is.
+Ik heb speciaal voor Frontend een reset button in het design gecreëerd. Wanneer je op de `const resetButton = document.getElementById("resetButton");` button klikt, wordt de functie uitgevoerd, die het ingevulde formulier met 1 knop leeg haalt. Dit gebeurd enkel wanneer de `const resetButton = document.getElementById("resetButton");` button is gevonden in de HTML pagina. Indien deze gevonden is, dan voer hij de functie af, anders niet.
 
 ## Calculate the age
 
@@ -107,7 +106,7 @@ inputDate.addEventListener("change", function(){
 
 ## Uitleg code
 
-Doormiddel van 'inputDate.value', haal je de waarde die ingevuld is bij het input type date, eruit. Door middel van een rekensom die daaronder in de functie plaatsvindt, kan je de leeftijd uitrekenen van diegene en door middel van een innerHTML kan je dit weergeven aan de gebruiker. Deze functie wordt enkel uitgevoerd, wanneer de id bday is gevonden in een html bestand.
+Doormiddel van `const bdateInput = inputDate.value`, haal je de waarde die ingevuld is bij het `input type="date"`, eruit. Door middel van een rekensom die daaronder in de functie plaatsvindt, kan je de leeftijd uitrekenen van de gebruiker en door middel van `theBday.innerHTML = stringDate;` kan je dit weergeven aan de gebruiker. Deze functie wordt enkel uitgevoerd, wanneer de `const inputDate = document.getElementById("bday");` is gevonden in een HTML bestand.
 
 ## Find the match //in extra file
 
@@ -182,13 +181,12 @@ btn.addEventListener('click', function(){
 })
 ```
 
-In bovenstaand voorbeeld heb ik een Class met een constructor gebouwd, en daarin gebruik ik de this method. De this method verwijst naar het object die je aanmaakt bij de constructor. Daarna zet ik functies in die Class, om later naar te refereren, hierin staan bepaalde voorwaarden over de this methods. Als je dan (beneden in de code) op de button klikt, dan gaat er een anonieme functie af, waarin een nieuw object van de constructor van de class Single wordt gemaakt, met daarin de parameters die in ik boven in dit script heb aangemaakt. De ingevulde gegevens worden opgeslagen in de single1 (door de .value die achter de getElementById staat) en de functie showPicture wordt afgevuurd. In de parameters van showPicture worden de waardes geplaatst die in de drie functies daarboven zijn beschreven, dus dat zou dan true of false zijn. Hierdoor kan je conditions creëren, waardoor je de juiste informatie, op basis van de ingevulde gegevens van de gebruiker, kan laten zien. Dit wordt geplaats in de img variabele waar je een pad naar de image aan meegeeft.
+In bovenstaand voorbeeld heb ik een Class met een constructor gebouwd, en daarin gebruik ik de 'this' method. De this method verwijst naar het object die je aanmaakt bij de constructor. Daarna zet ik functies in die Class, om later naar te refereren, hierin staan bepaalde voorwaarden over de 'this' methods. Als je dan (beneden in de code) op de button klikt, dan gaat er een anonieme functie af: `btn.addEventListener('click', function(){..}`, waarin een nieuw object van de constructor van de class Single wordt gemaakt, met daarin de parameters die in ik boven in dit script heb aangemaakt: `single1 = new Single(firstName, age, gender, smoking);`. De ingevulde gegevens worden opgeslagen in variabele single1 (door de .value die achter de `document.getElementById('gender')` staat) en de `function showPicture(olderThan30, isMan, isSmoking){..}` wordt afgevuurd. In de parameters van `function showPicture()` worden de waardes geplaatst die in de drie functies daarboven zijn beschreven, dus dat zou dan true of false zijn. Hierdoor kan je conditions creëren, waardoor je de juiste informatie, op basis van de ingevulde gegevens van de gebruiker, kan laten zien. Dit wordt geplaatst in de `const img = document.querySelector("img");`  waar je een pad naar de image aan meegeeft, bijvoorbeeld: `img.src = 'images/old-woman.jpg';`.
+
+Dit is een manier om context te gebruiken, en hier kan je ook zien waarom het gebruikt wordt.
 
 <img width="1280" alt="Schermafbeelding 2020-04-13 om 19 21 05" src="https://user-images.githubusercontent.com/59669604/79169348-811aea00-7dec-11ea-8c62-270368571fbd.png">
 
 <img width="1280" alt="Schermafbeelding 2020-04-13 om 19 21 26" src="https://user-images.githubusercontent.com/59669604/79169352-8415da80-7dec-11ea-8cea-d98c89c9dba4.png">
 
 <img width="1280" alt="Schermafbeelding 2020-04-13 om 19 21 33" src="https://user-images.githubusercontent.com/59669604/79169355-85df9e00-7dec-11ea-957e-3a9783dcb4ba.png">
-
-
-
